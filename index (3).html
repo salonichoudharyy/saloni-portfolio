@@ -1,0 +1,1511 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Saloni Choudhary | Strategy + Design</title>
+    <meta name="description" content="Portfolio of Saloni Choudhary, business strategist and designer based in Mumbai." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --ink: #11110f;
+        --paper: #f6f1e8;
+        --card: #fffaf1;
+        --mist: #e8eee6;
+        --clay: #d8c8b6;
+        --sage: #6d7d63;
+        --sage-light: #9aab90;
+        --muted: #686157;
+        --line: #c9bead;
+        --strong-line: #11110f;
+        --accent: #c17f3a;
+        --accent-light: #f0e2cb;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: Manrope, Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      ::selection { background: var(--sage); color: #fffaf1; }
+      a { color: inherit; text-decoration: none; }
+
+      .wrap {
+        width: min(1440px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      .mono {
+        font-family: "Space Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+      }
+
+      /* ── NAV ── */
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        border-bottom: 1px solid var(--line);
+        background: rgba(246, 241, 232, 0.96);
+        backdrop-filter: blur(12px);
+      }
+
+      .nav-inner {
+        min-height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        flex-wrap: wrap;
+      }
+
+      .brand { font-weight: 800; letter-spacing: -0.02em; }
+
+      .nav-links { display: flex; gap: 22px; flex-wrap: wrap; }
+
+      .nav-links a {
+        color: var(--muted);
+        font-weight: 700;
+        font-size: 14px;
+        text-underline-offset: 5px;
+        transition: color 160ms ease, transform 160ms ease;
+      }
+
+      .nav-links a:hover {
+        color: var(--ink);
+        text-decoration: underline;
+        transform: translateY(-1px);
+      }
+
+      /* ── HERO ── */
+      .hero {
+        min-height: calc(92vh - 60px);
+        display: grid;
+        align-items: end;
+        padding: 64px 0 38px;
+        border-bottom: 1px solid var(--line);
+        position: relative;
+        overflow: hidden;
+      }
+
+      /* subtle grain texture overlay */
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+        pointer-events: none;
+        opacity: 0.5;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.18fr 0.82fr;
+        gap: 48px;
+        align-items: end;
+        position: relative;
+      }
+
+      h1, h2, h3, p { margin: 0; }
+
+      h1 {
+        max-width: 1040px;
+        font-size: clamp(40px, 6vw, 74px);
+        line-height: 0.94;
+        letter-spacing: -0.055em;
+        font-weight: 800;
+        animation: rise 700ms ease both;
+      }
+
+      /* accent underline on a hero word */
+      h1 .accent-word {
+        position: relative;
+        display: inline-block;
+      }
+
+      h1 .accent-word::after {
+        content: "";
+        position: absolute;
+        bottom: 4px;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: var(--accent);
+        border-radius: 2px;
+        animation: grow-line 600ms ease 500ms both;
+        transform-origin: left;
+      }
+
+      @keyframes grow-line {
+        from { transform: scaleX(0); }
+        to { transform: scaleX(1); }
+      }
+
+      .hero-copy {
+        max-width: 700px;
+        margin-top: 34px;
+        font-family: "Instrument Serif", serif;
+        font-size: clamp(20px, 2.2vw, 28px);
+        line-height: 1.08;
+        animation: rise 800ms ease 80ms both;
+      }
+
+      .hero-side {
+        border-left: 1px solid var(--strong-line);
+        padding-left: 28px;
+      }
+
+      .hero-side p {
+        color: var(--muted);
+        font-size: 16px;
+        line-height: 1.65;
+      }
+
+      .quick-info { display: grid; gap: 14px; margin-top: 36px; }
+
+      .quick-info div {
+        border-top: 1px solid var(--line);
+        padding-top: 14px;
+      }
+
+      /* ── TICKER ── */
+      .ticker {
+        overflow: hidden;
+        border-bottom: 1px solid var(--line);
+        background: var(--ink);
+        color: var(--paper);
+        white-space: nowrap;
+      }
+
+      .ticker span {
+        display: inline-block;
+        min-width: 200%;
+        padding: 14px 0;
+        animation: ticker 28s linear infinite;
+      }
+
+      @keyframes ticker {
+        from { transform: translateX(0); }
+        to { transform: translateX(-50%); }
+      }
+
+      /* ── SECTIONS ── */
+      section {
+        scroll-margin-top: 88px;
+        padding: 76px 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .section-head {
+        display: grid;
+        grid-template-columns: 190px 1fr;
+        gap: 40px;
+        margin-bottom: 40px;
+        align-items: start;
+      }
+
+      .section-label {
+        padding-top: 8px;
+      }
+
+      .section-head h2 {
+        font-size: clamp(28px, 3.2vw, 42px);
+        line-height: 1;
+        letter-spacing: -0.045em;
+        font-weight: 800;
+      }
+
+      .section-head p {
+        max-width: 880px;
+        color: var(--muted);
+        font-size: 16px;
+        line-height: 1.7;
+        margin-top: 14px;
+      }
+
+      /* ── EMPLOYER ── */
+      .employer {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 28px;
+        align-items: start;
+        border: 1px solid var(--line);
+        background: var(--card);
+        padding: 26px;
+        transition: background 180ms ease, transform 180ms ease;
+      }
+
+      .employer:hover { background: var(--mist); transform: translateY(-2px); }
+
+      .employer h3 {
+        font-family: "Instrument Serif", serif;
+        font-size: clamp(26px, 3vw, 38px);
+        line-height: 1;
+        font-weight: 400;
+      }
+
+      .employer p {
+        max-width: 980px;
+        margin-top: 18px;
+        color: var(--muted);
+        font-size: 16px;
+        line-height: 1.7;
+      }
+
+      .year {
+        font-family: "Space Mono", monospace;
+        font-size: 12px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      /* ── PROJECT LIST ── */
+      .project-list {
+        border-left: 1px solid var(--line);
+        border-right: 1px solid var(--line);
+        background: var(--card);
+      }
+
+      .project-row {
+        display: grid;
+        grid-template-columns: 150px 1fr auto;
+        gap: 24px;
+        border-bottom: 1px solid var(--line);
+        padding: 24px 26px;
+        transition: background 160ms ease, padding-left 160ms ease;
+      }
+
+      .project-row:hover { background: var(--mist); padding-left: 34px; }
+
+      .project-row h4 {
+        font-size: clamp(19px, 1.9vw, 24px);
+        line-height: 1.1;
+        letter-spacing: -0.025em;
+      }
+
+      .project-row p {
+        max-width: 880px;
+        margin-top: 12px;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.7;
+      }
+
+      .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+
+      .tag {
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 5px 9px;
+        font-family: "Space Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .tag.accent-tag {
+        background: var(--accent-light);
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      .action {
+        align-self: start;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 9px 13px;
+        font-family: "Space Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        cursor: pointer;
+        background: transparent;
+        white-space: nowrap;
+      }
+
+      .action:hover {
+        background: var(--sage);
+        color: #fffaf1;
+        border-color: var(--sage);
+      }
+
+      /* ── DETAILS ACCORDION ── */
+      details {
+        border-top: 1px solid var(--line);
+        padding: 18px 0;
+      }
+
+      details:last-child { border-bottom: 1px solid var(--line); }
+
+      summary {
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        gap: 18px;
+        list-style: none;
+      }
+
+      summary::-webkit-details-marker { display: none; }
+
+      summary::after {
+        content: "+";
+        font-family: "Space Mono", monospace;
+      }
+
+      details[open] summary::after { content: "−"; }
+
+      details p {
+        margin-top: 12px;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      /* ══════════════════════════════════════
+         CASE STUDY — NEW EXPANDED INLINE CARD
+         ══════════════════════════════════════ */
+
+      .case-study-outer {
+        border: 1px solid var(--strong-line);
+        background: var(--card);
+        overflow: hidden;
+      }
+
+      /* top strip with number + meta */
+      .cs-header {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+        gap: 24px;
+        padding: 18px 26px;
+        border-bottom: 1px solid var(--line);
+        background: var(--ink);
+        color: var(--paper);
+      }
+
+      .cs-num {
+        font-family: "Space Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 0.15em;
+        opacity: 0.5;
+      }
+
+      .cs-meta {
+        font-family: "Space Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        opacity: 0.6;
+        justify-self: end;
+      }
+
+      /* hero area of case study */
+      .cs-hero {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        min-height: 280px;
+      }
+
+      .cs-hero-left {
+        padding: 36px 32px;
+        border-right: 1px solid var(--line);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .cs-title {
+        font-family: "Instrument Serif", serif;
+        font-size: clamp(24px, 2.6vw, 34px);
+        line-height: 1.04;
+        letter-spacing: -0.03em;
+        font-weight: 400;
+      }
+
+      .cs-hero-right {
+        padding: 36px 32px;
+        background: var(--mist);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .cs-hero-right p {
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.7;
+      }
+
+      /* toggle button to open/close case study */
+      .cs-toggle-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        border: 1px solid var(--strong-line);
+        border-radius: 999px;
+        padding: 10px 18px;
+        font-family: "Space Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        cursor: pointer;
+        background: transparent;
+        transition: background 180ms ease, color 180ms ease;
+        width: fit-content;
+      }
+
+      .cs-toggle-btn:hover {
+        background: var(--ink);
+        color: var(--paper);
+      }
+
+      .cs-toggle-btn .arrow {
+        display: inline-block;
+        transition: transform 300ms ease;
+        font-style: normal;
+      }
+
+      .cs-toggle-btn.open .arrow { transform: rotate(180deg); }
+
+      /* expandable body */
+      .cs-body {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 500ms cubic-bezier(0.4, 0, 0.2, 1);
+        border-top: 0px solid var(--line);
+      }
+
+      .cs-body.expanded {
+        max-height: 2000px;
+        border-top: 1px solid var(--line);
+      }
+
+      /* inner content grid */
+      .cs-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0;
+      }
+
+      .cs-col {
+        padding: 32px;
+        border-right: 1px solid var(--line);
+      }
+
+      .cs-col:last-child { border-right: 0; }
+
+      .cs-col-label {
+        font-family: "Space Mono", monospace;
+        font-size: 9px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 18px;
+      }
+
+      .cs-problem-statement {
+        font-family: "Instrument Serif", serif;
+        font-size: clamp(17px, 1.7vw, 21px);
+        line-height: 1.2;
+        font-style: italic;
+      }
+
+      .cs-col p {
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.7;
+        margin-top: 12px;
+      }
+
+      /* pain points list */
+      .pain-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 10px;
+      }
+
+      .pain-list li {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        font-size: 14px;
+        line-height: 1.5;
+        color: var(--muted);
+        padding: 10px 12px;
+        background: var(--paper);
+        border: 1px solid var(--line);
+      }
+
+      .pain-list li::before {
+        content: "//";
+        font-family: "Space Mono", monospace;
+        font-size: 9px;
+        color: var(--accent);
+        margin-top: 2px;
+        flex-shrink: 0;
+      }
+
+      /* feature table */
+      .feature-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+
+      .feature-table th {
+        font-family: "Space Mono", monospace;
+        font-size: 9px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
+        text-align: left;
+        padding: 8px 10px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .feature-table td {
+        padding: 10px 10px;
+        border-bottom: 1px solid var(--line);
+        color: var(--muted);
+        vertical-align: top;
+      }
+
+      .feature-table tr:last-child td { border-bottom: 0; }
+
+      .feature-table td:first-child {
+        font-weight: 700;
+        color: var(--ink);
+        white-space: nowrap;
+      }
+
+      .priority-must {
+        display: inline-block;
+        background: #d4edd4;
+        color: #2e6b2e;
+        border-radius: 999px;
+        padding: 2px 8px;
+        font-family: "Space Mono", monospace;
+        font-size: 9px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .priority-should {
+        display: inline-block;
+        background: var(--accent-light);
+        color: var(--accent);
+        border-radius: 999px;
+        padding: 2px 8px;
+        font-family: "Space Mono", monospace;
+        font-size: 9px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      /* metrics strip at bottom of expanded card */
+      .cs-metrics {
+        border-top: 1px solid var(--line);
+        background: var(--ink);
+        color: var(--paper);
+        padding: 28px 32px;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+      }
+
+      .metric-item {}
+
+      .metric-label {
+        font-family: "Space Mono", monospace;
+        font-size: 9px;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        opacity: 0.5;
+        margin-bottom: 6px;
+      }
+
+      .metric-value {
+        font-family: "Instrument Serif", serif;
+        font-size: clamp(18px, 1.9vw, 24px);
+        line-height: 1;
+        letter-spacing: -0.03em;
+      }
+
+      .metric-desc {
+        font-size: 12px;
+        opacity: 0.5;
+        margin-top: 4px;
+        line-height: 1.4;
+      }
+
+      /* pdf link footer */
+      .cs-footer {
+        border-top: 1px solid var(--line);
+        padding: 18px 32px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+
+      .cs-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+
+      /* ── ABOUT ── */
+      /* ── ABOUT (image-forward) ── */
+      /* about — colourful sticker board */
+      :root {
+        /* portrait photo: set to url("your-photo.jpg") to use a real image */
+        --about-img: radial-gradient(140% 140% at 25% 18%, var(--sage-light), var(--sage));
+        --rust: #cf6a45;
+        --ochre: #d79a3a;
+        --teal: #5f8d83;
+        --plum: #9c6a78;
+        --s-amber: #f7dca6;
+        --s-sage:  #d3e3c6;
+        --s-rust:  #f4cdb9;
+        --s-plum:  #ead6e2;
+        --s-teal:  #cfe6e1;
+      }
+
+      #about {
+        position: relative;
+        padding: 80px 0 84px;
+        overflow: hidden;
+        background:
+          radial-gradient(55% 48% at 86% 6%, rgba(207, 106, 69, 0.12), transparent 70%),
+          radial-gradient(48% 44% at 6% 94%, rgba(95, 141, 131, 0.14), transparent 70%),
+          linear-gradient(165deg, #fbf3e3 0%, #f6ead2 55%, #f1e2c4 100%);
+      }
+
+      #about::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+        opacity: 0.5;
+        pointer-events: none;
+      }
+
+      /* floating doodles */
+      .about-shapes { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+      .shape { position: absolute; }
+      .shape-1 path, .shape-3 path { fill: none; stroke-width: 4; stroke-linecap: round; }
+      .shape-1 path { stroke: var(--rust); }
+      .shape-3 path { stroke: var(--teal); }
+      .shape-1 { top: 64px; left: 1.5%; animation: float 7s ease-in-out infinite; }
+      .shape-2 {
+        top: 40px; right: 6%;
+        width: 64px; height: 64px;
+        background: var(--ochre);
+        border-radius: 46% 54% 60% 40% / 42% 46% 54% 58%;
+        animation: float 9s ease-in-out infinite 0.6s;
+      }
+      .shape-3 { bottom: 96px; left: 4%; animation: float 8s ease-in-out infinite 0.3s; }
+      .shape-4 {
+        top: 44%; right: 3%;
+        width: 70px; height: 70px;
+        border: 7px solid var(--plum);
+        border-radius: 50%;
+        animation: float 10s ease-in-out infinite 1s;
+      }
+      .shape-5 {
+        bottom: 56px; right: 14%;
+        width: 78px; height: 50px;
+        background-image: radial-gradient(var(--rust) 2.2px, transparent 2.6px);
+        background-size: 15px 15px;
+        animation: float 7.5s ease-in-out infinite 0.9s;
+      }
+
+      @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-14px); }
+      }
+
+      .about-wrap { position: relative; z-index: 1; }
+
+      .about-kicker {
+        display: inline-block;
+        background: var(--ink);
+        color: var(--paper);
+        padding: 7px 13px;
+        border-radius: 999px;
+      }
+
+      .about-top {
+        display: grid;
+        grid-template-columns: 300px 1fr;
+        gap: 54px;
+        align-items: center;
+        margin-top: 28px;
+      }
+
+      /* portrait */
+      .about-portrait { position: relative; width: 300px; margin: 0; }
+      .about-portrait::before {
+        content: "";
+        position: absolute;
+        inset: 18px -18px -18px 18px;
+        background: var(--rust);
+        border: 1px solid var(--ink);
+        border-radius: 18px;
+        z-index: 0;
+      }
+      .portrait-frame {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        aspect-ratio: 4 / 5;
+        border: 1px solid var(--ink);
+        border-radius: 18px;
+        overflow: hidden;
+        background: var(--about-img);
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 6px 6px 0 rgba(17, 17, 15, 0.12);
+      }
+      .portrait-mono {
+        font-family: "Instrument Serif", serif;
+        font-size: clamp(54px, 7vw, 82px);
+        color: var(--paper);
+        letter-spacing: -0.02em;
+      }
+      .portrait-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .portrait-frame:has(img) .portrait-mono { display: none; }
+      .portrait-badge {
+        position: absolute;
+        z-index: 2;
+        top: -14px;
+        right: -14px;
+        background: var(--ochre);
+        color: var(--ink);
+        border: 1px solid var(--ink);
+        border-radius: 999px;
+        padding: 8px 13px;
+        transform: rotate(8deg);
+        box-shadow: 3px 3px 0 rgba(17, 17, 15, 0.16);
+      }
+
+      /* intro */
+      .about-intro .lead {
+        font-family: "Instrument Serif", serif;
+        font-size: clamp(24px, 2.8vw, 38px);
+        line-height: 1.18;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+      }
+      .hl {
+        background: var(--hl);
+        padding: 0.02em 0.18em;
+        border-radius: 0.3em;
+        -webkit-box-decoration-break: clone;
+        box-decoration-break: clone;
+      }
+      .hl-a { --hl: var(--s-amber); }
+      .hl-b { --hl: var(--s-sage); }
+      .hl-c { --hl: var(--s-rust); }
+      .about-intro .sub {
+        margin-top: 18px;
+        max-width: 560px;
+        font-size: clamp(15px, 1.35vw, 17px);
+        line-height: 1.7;
+        color: var(--muted);
+      }
+
+      /* sticker board */
+      .sticker-grid {
+        margin-top: 56px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+      }
+      .sticker {
+        position: relative;
+        border: 1px solid var(--ink);
+        border-radius: 16px;
+        padding: 20px 20px 22px;
+        color: var(--ink);
+        box-shadow: 4px 4px 0 rgba(17, 17, 15, 0.14);
+        transition: transform 200ms ease, box-shadow 200ms ease;
+      }
+      .sticker:hover {
+        transform: rotate(0deg) translateY(-6px);
+        box-shadow: 7px 10px 0 rgba(17, 17, 15, 0.18);
+      }
+      .s1 { background: var(--s-amber); transform: rotate(-2deg); }
+      .s2 { background: var(--s-sage);  transform: rotate(1.5deg); }
+      .s3 { background: var(--s-rust);  transform: rotate(-1deg); }
+      .s4 { background: var(--s-plum);  transform: rotate(2deg); }
+      .s5 { background: var(--s-teal);  transform: rotate(-1.5deg); }
+      .s-label { margin-bottom: 10px; color: rgba(17, 17, 15, 0.55); }
+      .s-value {
+        font-family: "Instrument Serif", serif;
+        font-size: clamp(19px, 1.8vw, 23px);
+        line-height: 1.16;
+      }
+      .s-sub { margin-top: 6px; font-size: 13px; line-height: 1.5; color: rgba(17, 17, 15, 0.72); }
+      .s-links a {
+        display: block;
+        margin-top: 4px;
+        font-size: 13px;
+        color: var(--ink);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        word-break: break-word;
+      }
+      .s-links a:first-child { margin-top: 8px; }
+      .s-links a:hover { color: var(--rust); }
+
+      @media (prefers-reduced-motion: reduce) {
+        .shape { animation: none; }
+      }
+
+      @media (max-width: 960px) {
+        .about-top { grid-template-columns: 1fr; gap: 30px; }
+        .about-portrait { width: 260px; }
+        .sticker-grid { grid-template-columns: repeat(2, 1fr); }
+      }
+
+      @media (max-width: 640px) {
+        #about { padding: 60px 0 64px; }
+        .sticker-grid { grid-template-columns: 1fr; }
+        .shape-2, .shape-4, .shape-5 { display: none; }
+      }
+
+      /* ── FOOTER ── */
+      footer { padding: 24px 0; }
+
+      .footer-inner {
+        display: flex;
+        justify-content: space-between;
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+
+      /* ── ANIMATIONS ── */
+      @keyframes rise {
+        from { opacity: 0; transform: translateY(12px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      /* scroll-triggered fade-in */
+      .reveal {
+        opacity: 0;
+        transform: translateY(16px);
+        transition: opacity 500ms ease, transform 500ms ease;
+      }
+
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* ── RESPONSIVE ── */
+      @media (max-width: 960px) {
+        .hero-grid, .section-head, .about-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .hero { min-height: auto; }
+
+        .hero-side {
+          border-left: 0;
+          border-top: 1px solid var(--line);
+          padding-left: 0;
+          padding-top: 24px;
+        }
+
+        .project-row {
+          grid-template-columns: 1fr;
+        }
+
+        .cs-hero, .cs-content {
+          grid-template-columns: 1fr;
+        }
+
+        .cs-hero-left { border-right: 0; border-bottom: 1px solid var(--line); }
+
+        .cs-col { border-right: 0; border-bottom: 1px solid var(--line); }
+
+        .cs-metrics { grid-template-columns: 1fr 1fr; }
+      }
+
+      @media (max-width: 640px) {
+        .wrap { width: min(100% - 24px, 1440px); }
+
+        .nav-inner { padding: 12px 0; }
+        .nav-links { gap: 14px; }
+        .hero { padding: 48px 0 32px; }
+        section { padding: 64px 0; }
+
+        .employer, .project-row {
+          padding: 20px;
+        }
+
+        .cs-hero-left, .cs-hero-right, .cs-col, .cs-footer { padding: 20px; }
+
+        .cs-metrics { grid-template-columns: 1fr 1fr; gap: 16px; padding: 20px; }
+
+        .detail { grid-template-columns: 1fr; gap: 8px; }
+      }
+
+      /* ── overall colour accents ── */
+      :root {
+        --rust: #cf6a45;
+        --ochre: #d79a3a;
+        --teal: #5f8d83;
+        --plum: #9c6a78;
+      }
+
+      .nav-links a:hover { color: var(--rust); }
+
+      /* warm golden ticker */
+      .ticker { background: var(--ochre); }
+      .ticker span { color: var(--ink); }
+
+      /* coloured section eyebrows */
+      .section-label p { color: var(--rust); }
+
+      /* employer card gets a golden cap */
+      .employer { border-top: 3px solid var(--ochre); }
+
+      /* project rows: a colour bar slides in on hover */
+      .project-row { position: relative; }
+      .project-row::before {
+        content: "";
+        position: absolute;
+        left: 0; top: 0; bottom: 0;
+        width: 3px;
+        background: var(--rust);
+        transform: scaleY(0);
+        transform-origin: top;
+        transition: transform 170ms ease;
+      }
+      .project-row:hover::before { transform: scaleY(1); }
+      .project-row:nth-child(1)::before { background: var(--rust); }
+      .project-row:nth-child(2)::before { background: var(--teal); }
+      .project-row:nth-child(3)::before { background: var(--ochre); }
+
+      /* case-study accents */
+      .cs-num { color: var(--ochre); opacity: 1; }
+      .cs-metrics .metric-item:nth-child(1) .metric-value { color: var(--ochre); }
+      .cs-metrics .metric-item:nth-child(2) .metric-value { color: var(--teal); }
+      .cs-metrics .metric-item:nth-child(3) .metric-value { color: #f0b59a; }
+      .cs-metrics .metric-item:nth-child(4) .metric-value { color: var(--clay); }
+
+      /* footer accent line */
+      footer { border-top: 2px solid var(--rust); }
+
+
+      /* ── INTERESTS (last section) ── */
+      #interests {
+        background: linear-gradient(180deg, #faf3e6 0%, #f3e6cf 100%);
+      }
+
+      .interest-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+      }
+
+      .interest-card { margin: 0; }
+
+      .interest-ph {
+        position: relative;
+        aspect-ratio: 4 / 3;
+        border: 1px solid var(--ink);
+        border-radius: 16px;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 5px 5px 0 rgba(17, 17, 15, 0.12);
+        transition: transform 200ms ease, box-shadow 200ms ease;
+      }
+
+      .interest-card:hover .interest-ph {
+        transform: translateY(-5px);
+        box-shadow: 7px 10px 0 rgba(17, 17, 15, 0.16);
+      }
+
+      .ic1 .interest-ph { background: linear-gradient(160deg, #f7c65b 0%, #e07a45 55%, #9c6a78 100%); }
+      .ic2 .interest-ph { background: linear-gradient(160deg, #8fb39a 0%, #5f8d83 100%); }
+      .ic3 .interest-ph { background: linear-gradient(160deg, var(--clay) 0%, var(--accent) 100%); }
+
+      .ph-note {
+        font-family: "Space Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #fff;
+        background: rgba(17, 17, 15, 0.32);
+        padding: 6px 11px;
+        border-radius: 999px;
+      }
+
+      .interest-ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .interest-ph:has(img) .ph-note { display: none; }
+
+      .interest-card figcaption {
+        margin-top: 13px;
+        font-family: "Instrument Serif", serif;
+        font-size: clamp(19px, 1.8vw, 23px);
+        color: var(--ink);
+        line-height: 1.15;
+      }
+
+      @media (max-width: 640px) {
+        .interest-grid { grid-template-columns: 1fr; }
+      }
+
+    </style>
+  </head>
+  <body>
+
+    <nav class="nav" aria-label="Primary navigation">
+      <div class="wrap nav-inner">
+        <a class="brand" href="#about">Saloni Choudhary</a>
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#work">Work</a>
+          <a href="#experiments">Experiments</a>
+          <a href="#interests">Interests</a>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <!-- ── ABOUT ── -->
+      <section id="about">
+        <!-- Portrait + sticker board. To use a real photo, set --about-img to url("your-photo.jpg")
+             in the :root above, or drop an <img> inside .portrait-frame. -->
+        <div class="about-shapes" aria-hidden="true">
+          <svg class="shape shape-3" width="54" height="54" viewBox="0 0 54 54"><path d="M27 4 V50 M4 27 H50 M11 11 L43 43 M43 11 L11 43"/></svg>
+          <span class="shape shape-5"></span>
+        </div>
+
+        <div class="wrap about-wrap">
+          <p class="mono about-kicker">About</p>
+
+          <div class="about-top reveal">
+            <figure class="about-portrait">
+              <div class="portrait-frame" role="img" aria-label="Portrait of Saloni Choudhary — placeholder">
+                <img src="images/about.png" alt="Saloni Choudhary">
+                <span class="portrait-mono">SC</span>
+              </div>
+            </figure>
+
+            <div class="about-intro">
+              <p class="lead">
+                Hey there! I'm <span class="hl hl-a">Saloni</span> — I work on
+                <span class="hl hl-b">strategy</span> &amp; <span class="hl hl-c">design</span>
+                at Alsisar Impact in Mumbai.
+              </p>
+              <p class="sub">
+               An engineer turned strategist, passionate about using technology and product innovation to solve business problems and create meaningful impact.
+              </p>
+            </div>
+          </div>
+
+          <div class="sticker-grid reveal">
+            <article class="sticker s1">
+              <p class="s-label mono">currently</p>
+              <p class="s-value">Associate, Strategy</p>
+              <p class="s-sub">Alsisar Impact · Mumbai</p>
+            </article>
+            <article class="sticker s2">
+              <p class="s-label mono">previously</p>
+              <p class="s-value">UI/UX &amp; AI Product Intern</p>
+              <p class="s-sub">Swasth Mind</p>
+            </article>
+            <article class="sticker s3">
+              <p class="s-label mono">education</p>
+              <p class="s-value">B.E. Information Technology</p>
+              <p class="s-sub">University of Mumbai · 9.59 GPA, Dept. Rank 3</p>
+            </article>
+            <article class="sticker s4">
+              <p class="s-label mono">recognition</p>
+              <p class="s-value">AI-ML Lead, Google DSC</p>
+              <p class="s-sub">Govt. of India Copyright Holder</p>
+            </article>
+            <article class="sticker s5">
+              <p class="s-label mono">contact</p>
+              <p class="s-links">
+                <a href="mailto:salonichoudharyy2308@gmail.com">salonichoudharyy2308@gmail.com</a>
+                <a href="tel:+919930187384">+91 99301 87384</a>
+                <a href="https://www.linkedin.com/in/salonichoudhary23/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <div class="ticker" aria-hidden="true">
+        <span class="mono">
+          Current work &nbsp;/&nbsp; Impact data &nbsp;/&nbsp; Product strategy &nbsp;/&nbsp; AI tools &nbsp;/&nbsp; Founder systems &nbsp;/&nbsp; UX research &nbsp;/&nbsp; Feature design &nbsp;/&nbsp; ESG infrastructure &nbsp;/&nbsp; Current work &nbsp;/&nbsp; Impact data &nbsp;/&nbsp; Product strategy &nbsp;/&nbsp; AI tools &nbsp;/&nbsp; Founder systems &nbsp;/&nbsp; UX research &nbsp;/&nbsp; Feature design &nbsp;/&nbsp; ESG infrastructure &nbsp;/&nbsp;
+        </span>
+      </div>
+
+      <!-- ── WORK SECTION ── -->
+      <section id="work">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <div class="section-label">
+              <p class="mono">Current org</p>
+            </div>
+            <div>
+              <h2>Current work at Alsisar Impact.</h2>
+              <p>
+                A mix of brand and web, impact data, founder tools, and internal strategy work.
+              </p>
+            </div>
+          </div>
+
+          <article class="employer reveal">
+            <div>
+              <h3>Alsisar Impact</h3>
+              <p>
+                An early-stage impact investment firm backing social ventures across South Asia,
+                often in frontier and climate-sensitive regions.
+              </p>
+            </div>
+            <p class="year">2024 – Present</p>
+          </article>
+
+          <div class="project-list reveal">
+            <a class="project-row" href="https://www.alsisarimpact.org/" target="_blank" rel="noreferrer">
+              <p class="mono">Project 01</p>
+              <div>
+                <h4>alsisarimpact.org</h4>
+                <p class="mono">Web · Brand · Full-stack build</p>
+                <p>Designed and built the organisation's website from scratch — architecture, design system, and front-end.</p>
+              </div>
+              <span class="action">Open →</span>
+            </a>
+
+            <a class="project-row" href="https://www.alsisarimpact.in/" target="_blank" rel="noreferrer">
+              <p class="mono">Project 02</p>
+              <div>
+                <h4>Impact Intelligence Platform</h4>
+                <p class="mono">Data · Geospatial · ESG</p>
+                <p>
+                  Impact tracking that combines geospatial analysis, farmer surveys, and GIIN-aligned
+                  ESG reporting across the portfolio.
+                </p>
+              </div>
+              <span class="action">Open →</span>
+            </a>
+
+            <article class="project-row">
+              <p class="mono">Project 03</p>
+              <div>
+                <h4>Founder Copilot</h4>
+                <p class="mono">AI · Strategy · Tools</p>
+                <p>
+                  An AI copilot for portfolio founders — sector research, investor matches, pitch
+                  narratives, and financial models in one place.
+                </p>
+                <div class="tags">
+                  <span class="tag accent-tag">in progress</span>
+                </div>
+              </div>
+              <span class="action">Building</span>
+            </article>
+          </div>
+
+          <div style="margin-top: 34px" class="reveal">
+            <details>
+              <summary>
+                <span class="mono">How this fits the organisation</span>
+                <strong>Strategy, systems, and founder support</strong>
+              </summary>
+              <p>
+                These aren't side projects. They're ongoing work inside Alsisar Impact — supporting
+                how the firm grows, tracks its portfolio, and helps its founders.
+              </p>
+            </details>
+            <details>
+              <summary>
+                <span class="mono">Current focus</span>
+                <strong>Making scattered information easier to act on</strong>
+              </summary>
+              <p>
+                The common thread is clarity — clearer communication, cleaner data, and tools that
+                help founders prepare and fundraise with more confidence.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── EXPERIMENTS / CASE STUDIES ── -->
+      <section id="experiments">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <div class="section-label">
+              <p class="mono">Experiments</p>
+            </div>
+            <div>
+              <h2>Case studies and explorations.</h2>
+              <p>
+                Product experiments about giving non-technical people clearer ways to work with data.
+              </p>
+            </div>
+          </div>
+
+          <!-- ═══════════ INLINE CASE STUDY CARD ═══════════ -->
+          <div class="case-study-outer reveal">
+
+            <!-- header strip -->
+            <div class="cs-header">
+              <span class="cs-num">01</span>
+              <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;">No-SQL Data Builder</span>
+              <span class="cs-meta">Product Design · UX Research · Feature Spec · 2025</span>
+            </div>
+
+            <!-- hero area -->
+            <div class="cs-hero">
+              <div class="cs-hero-left">
+                <div>
+                  <p class="mono" style="margin-bottom:14px;color:var(--muted);">Experiment 01</p>
+                  <div class="cs-title">A plain-language workflow for business users who shouldn't need SQL.</div>
+                </div>
+                <button class="cs-toggle-btn" id="csToggle" onclick="toggleCS()" aria-expanded="false">
+                  <span>Read case study</span>
+                  <em class="arrow">↓</em>
+                </button>
+              </div>
+              <div class="cs-hero-right">
+                <div>
+                  <p class="mono" style="margin-bottom:10px;">The problem</p>
+                  <p>
+                    Business users struggle to perform basic data joins and transformations without analyst help.
+                    SQL jargon, silent errors, and opaque workflows erode trust in data outputs — leading to
+                    Excel workarounds and inconsistent reporting.
+                  </p>
+                </div>
+                <div class="tags">
+                  <span class="tag">user research</span>
+                  <span class="tag">mvp scoping</span>
+                  <span class="tag">feature prioritisation</span>
+                  <span class="tag">system design</span>
+                  <span class="tag">AARRR metrics</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- expandable body -->
+            <div class="cs-body" id="csBody">
+              <div class="cs-content">
+
+                <!-- col 1: pain points -->
+                <div class="cs-col">
+                  <p class="cs-col-label">User pain points</p>
+                  <div class="cs-problem-statement">"She picks 'Rep ID' from the wrong table, the rows double, and she loses trust."</div>
+                  <p style="margin-top:18px;">Four root causes identified from research:</p>
+                  <ul class="pain-list" style="margin-top:14px;">
+                    <li>Mental model mismatch — users think in outcomes ("revenue per rep"), not SQL joins</li>
+                    <li>Technical jargon creates cognitive load — Left Join, Group-By, Keys feel intimidating</li>
+                    <li>Silent errors — wrong joins inflate or reduce row counts without any warning</li>
+                    <li>Low trust in output — non-transparent transformations lead to Excel workarounds</li>
+                  </ul>
+                </div>
+
+                <!-- col 2: feature table -->
+                <div class="cs-col">
+                  <p class="cs-col-label">Feature prioritisation (MoSCoW)</p>
+                  <table class="feature-table">
+                    <thead>
+                      <tr>
+                        <th>Feature</th>
+                        <th>Priority</th>
+                        <th>Impact</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Auto-Detect Join</td>
+                        <td><span class="priority-must">Must-have</span></td>
+                        <td>High</td>
+                      </tr>
+                      <tr>
+                        <td>Step-Based Builder</td>
+                        <td><span class="priority-must">Must-have</span></td>
+                        <td>High</td>
+                      </tr>
+                      <tr>
+                        <td>Plain-Language Actions</td>
+                        <td><span class="priority-should">Should-have</span></td>
+                        <td>High</td>
+                      </tr>
+                      <tr>
+                        <td>Smart Warnings</td>
+                        <td><span class="priority-should">Should-have</span></td>
+                        <td>High</td>
+                      </tr>
+                      <tr>
+                        <td>Task Templates</td>
+                        <td><span class="priority-should">Should-have</span></td>
+                        <td>Medium</td>
+                      </tr>
+                      <tr>
+                        <td>Natural-Language Input</td>
+                        <td style="color:var(--muted);">Could-have</td>
+                        <td>Medium</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <p style="margin-top:16px;">
+                    Inspired by: Tableau Prep's step-based flows, Zapier's progressive disclosure,
+                    BigQuery UI's auto-schema suggestions, and Notion's plain-language formulas.
+                  </p>
+                </div>
+              </div>
+
+              <!-- metrics strip -->
+              <div class="cs-metrics">
+                <div class="metric-item">
+                  <p class="metric-label">Activation metric</p>
+                  <div class="metric-value">% join via auto-detect</div>
+                  <p class="metric-desc">Ease of first key action</p>
+                </div>
+                <div class="metric-item">
+                  <p class="metric-label">Retention metric</p>
+                  <div class="metric-value">Template reuse rate</div>
+                  <p class="metric-desc">Long-term habit signal</p>
+                </div>
+                <div class="metric-item">
+                  <p class="metric-label">System efficiency</p>
+                  <div class="metric-value">% drop in bad joins</div>
+                  <p class="metric-desc">Data quality & reliability</p>
+                </div>
+                <div class="metric-item">
+                  <p class="metric-label">Business impact</p>
+                  <div class="metric-value">↓ analyst tickets</div>
+                  <p class="metric-desc">Fewer support requests on data prep</p>
+                </div>
+              </div>
+
+              <!-- footer with pdf link -->
+              <div class="cs-footer">
+                <div class="cs-tags">
+                  <span class="tag">UX research</span>
+                  <span class="tag">system design</span>
+                  <span class="tag">MVP scoping</span>
+                  <span class="tag">AARRR</span>
+                </div>
+                <a class="action" href="Feature-Design.pdf" target="_blank" rel="noreferrer">Full PDF ↗</a>
+              </div>
+            </div>
+          </div>
+          <!-- ═══════════ END CASE STUDY ═══════════ -->
+
+        </div>
+      </section>
+
+      <!-- interests: drop an <img> inside each .interest-ph to replace a placeholder -->
+      <section id="interests">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <div class="section-label">
+              <p class="mono">Off the clock</p>
+            </div>
+            <div>
+              <h2>A few things I love.</h2>
+              <p>
+                I love a good sunset, I'll stop for almost any dog, and on a free afternoon you'll
+                usually find me exploring a library or art gallery somewhere around the corner of the city.
+              </p>
+            </div>
+          </div>
+
+          <div class="interest-grid reveal">
+            <figure class="interest-card ic1">
+  <div class="interest-ph">
+    <img src="images/sunset.jpeg.jpeg" alt="Sunsets">
+  </div>
+  
+</figure>
+
+<figure class="interest-card ic2">
+  <div class="interest-ph">
+    <img src="images/dog.jpeg.jpeg" alt="Dogs">
+  </div>
+  
+</figure>
+
+<figure class="interest-card ic3">
+  <div class="interest-ph">
+    <img src="images/art.jpeg.jpeg" alt="Art Gallery & Libraries">
+  </div>
+ 
+</figure>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div class="wrap footer-inner mono">
+        <span>Saloni Choudhary</span>
+        <span>2025</span>
+      </div>
+    </footer>
+
+    <script>
+      // Case study inline expand/collapse
+      function toggleCS() {
+        const body = document.getElementById('csBody');
+        const btn = document.getElementById('csToggle');
+        const isOpen = body.classList.contains('expanded');
+
+        if (isOpen) {
+          body.classList.remove('expanded');
+          btn.classList.remove('open');
+          btn.querySelector('span').textContent = 'Read case study';
+          btn.setAttribute('aria-expanded', 'false');
+        } else {
+          body.classList.add('expanded');
+          btn.classList.add('open');
+          btn.querySelector('span').textContent = 'Close case study';
+          btn.setAttribute('aria-expanded', 'true');
+          // small delay then scroll into view
+          setTimeout(() => {
+            body.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }, 100);
+        }
+      }
+
+      // Scroll-triggered reveal
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(el => {
+          if (el.isIntersecting) {
+            el.target.classList.add('visible');
+            observer.unobserve(el.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+
+  </body>
+</html>
